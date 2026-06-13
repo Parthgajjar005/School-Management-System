@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - School Manager{% endblock %}
+{% block content %}
+<h2>Dashboard ({{ role|title }})</h2>
+
+{% if role == 'teacher' %}
+  <a class="btn" href="/assignments/new/">Create Assignment/Note</a>
+  <div class="grid">
+    {% for a in assignments %}
+    <div class="card">
+      <h3>{{ a.title }}</h3>
+      <p>{{ a.description|default:'No description' }}</p>
+      <p><small>Due: {{ a.due_date|default:'N/A' }}</small></p>
+      <a href="/assignments/{{ a.id }}/submissions/">View Submissions</a>
+    </div>
+    {% empty %}<p>No assignments yet.</p>{% endfor %}
+  </div>
+{% elif role == 'student' %}
+  <input id="searchBox" placeholder="Search" oninput="filterCards()" />
+  <div class="grid">
+    {% for a in assignments %}
+    <div class="card {% if a.due_date and a.due_date <= today %}urgent{% endif %}">
+      <h3><a href="/assignments/{{ a.id }}/">{{ a.title }}</a></h3>
+      <p>{{ a.description|default:'No description' }}</p>
+      <p><small>Due: {{ a.due_date|default:'N/A' }}</small></p>
+    </div>
+    {% endfor %}
+  </div>
+{% elif role == 'parent' %}
+  {% if child %}
+    <h3>Child: {{ child }}</h3>
+  {% else %}
+    <p>No child linked.</p>
+  {% endif %}
+{% else %}
+  <div class="stats">
+    <div class="card">Teachers: {{ counts.teachers }}</div>
+    <div class="card">Students: {{ counts.students }}</div>
+    <div class="card">Parents: {{ counts.parents }}</div>
+    <div class="card">Assignments: {{ counts.assignments }}</div>
+  </div>
+{% endif %}
+{% endblock %}
+
+

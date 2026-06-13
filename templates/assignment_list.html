@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Assignments - School Manager{% endblock %}
+{% block content %}
+<h2>Assignments</h2>
+<form method="get" class="filters">
+  <input name="q" placeholder="Search keyword" value="{{ request.GET.q }}">
+  <input name="subject" placeholder="Subject" value="{{ request.GET.subject }}">
+  <input name="teacher" placeholder="Teacher" value="{{ request.GET.teacher }}">
+  <select name="status">
+    <option value="">All</option>
+    <option value="due_today" {% if request.GET.status=='due_today' %}selected{% endif %}>Due Today</option>
+    <option value="pending" {% if request.GET.status=='pending' %}selected{% endif %}>Pending</option>
+    <option value="completed" {% if request.GET.status=='completed' %}selected{% endif %}>Completed</option>
+  </select>
+  <button class="btn" type="submit">Filter</button>
+  <button class="btn" type="button" onclick="(function(){ location.href='/assignments/'; })()">Clear</button>
+  <span class="legend"><span class="dot red"></span>Urgent <span class="dot yellow"></span>Due Soon <span class="dot green"></span>New</span>
+  </form>
+
+<div class="grid">
+  {% for a in assignments %}
+  {% with today=now|date:'Y-m-d' %}
+  <div class="card {% if a.due_date and a.due_date|stringformat:'s' <= today %}urgent{% elif a.due_date and (a.due_date|date:'U') - (now|date:'U') < 86400*3 %}due-soon{% else %}new{% endif %}">
+    <h3><a href="/assignments/{{ a.id }}/">{{ a.title }}</a></h3>
+    <p>{{ a.description|truncatewords:20 }}</p>
+    <p><small>Subject: {{ a.subject|default:'N/A' }} | Teacher: {{ a.created_by.username }}</small></p>
+    <p><small>Due: {{ a.due_date|default:'N/A' }}</small></p>
+  </div>
+  {% endwith %}
+  {% empty %}<p>No assignments found.</p>{% endfor %}
+</div>
+{% endblock %}
+
+

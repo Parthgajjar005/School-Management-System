@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Parent - School Manager{% endblock %}
+{% block content %}
+<h2>Parent View</h2>
+{% if child %}
+  <p>Child: {{ child }}</p>
+  <div class="table">
+    <div class="row head"><div>Title</div><div>Due</div><div>Status</div></div>
+    {% for a in assignments %}
+      <div class="row">
+        <div>{{ a.title }}</div>
+        <div>{{ a.due_date|default:'N/A' }}</div>
+        <div>{% if a.id in completed_ids %}Completed{% else %}Pending{% endif %}</div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No child linked.</p>
+{% endif %}
+{% endblock %}
+
+
+

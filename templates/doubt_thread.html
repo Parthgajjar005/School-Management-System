@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Thread - School Manager{% endblock %}
+{% block content %}
+<h2>{{ thread.subject }}</h2>
+<div id="messages" class="chat">
+  {% for m in messages %}
+    <div class="msg"><b>{{ m.sender.username }}</b>: {{ m.text }} <small>{{ m.created_at }}</small></div>
+  {% endfor %}
+  <div id="tail"></div>
+  </div>
+
+<form method="post" id="chatForm" class="chat-form">
+  {% csrf_token %}
+  <input name="text" id="msgText" placeholder="Type a message" required>
+  <button class="btn" type="submit">Send</button>
+</form>
+
+<script>
+// Inline JS: simple polling for new messages
+(function(){
+  var lastCount = {{ messages|length }};
+  function poll(){
+    fetch(window.location.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' }})
+      .then(function(r){ return r.text(); })
+      .then(function(html){
+        var tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        var newMsgs = tmp.querySelectorAll('.msg');
+        if(newMsgs.length !== lastCount){
+          document.getElementById('messages').innerHTML = tmp.querySelector('#messages').innerHTML;
+          lastCount = newMsgs.length;
+          document.getElementById('tail').scrollIntoView();
+        }
+      }).catch(function(){ /* ignore */ });
+  }
+  setInterval(poll, 3000);
+})();
+
+document.getElementById('chatForm').addEventListener('submit', function(ev){
+  // Let the form submit normally; after response, page reloads
+});
+</script>
+{% endblock %}
+
+
+

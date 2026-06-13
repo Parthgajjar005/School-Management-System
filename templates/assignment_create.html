@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}New Assignment - School Manager{% endblock %}
+{% block content %}
+<h2>Create Assignment/Note</h2>
+<form method="post" enctype="multipart/form-data" class="card">
+  {% csrf_token %}
+  <label>Title <input name="title" required></label>
+  <label>Description <textarea name="description"></textarea></label>
+  <label>Type
+    <select name="type">
+      <option value="assignment">Assignment</option>
+      <option value="note">Note</option>
+    </select>
+  </label>
+  <label>Subject
+    <select name="subject">
+      <option value="">--</option>
+      {% for s in subjects %}
+      <option value="{{ s.id }}">{{ s.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Due date <input type="date" name="due_date"></label>
+  <label>File (pdf/doc) <input type="file" name="file" accept=".pdf,.doc,.docx"></label>
+  <label>Image (jpg/png) <input type="file" name="image" accept="image/*"></label>
+  <button class="btn" type="submit">Create</button>
+{% endblock %}
+
+
+

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Assignment - School Manager{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ assignment.title }}</h2>
+  <p>{{ assignment.description }}</p>
+  <p><small>Subject: {{ assignment.subject|default:'N/A' }} | Due: {{ assignment.due_date|default:'N/A' }}</small></p>
+  {% if assignment.file %}
+    <a class="btn" href="{{ assignment.file.url }}" download>Download File</a>
+  {% endif %}
+  {% if assignment.image %}
+    <img src="{{ assignment.image.url }}" alt="assignment image" style="max-width:100%;height:auto"/>
+    <a class="btn" href="{{ assignment.image.url }}" download>Download Image</a>
+  {% endif %}
+</div>
+
+{% if user.role == 'student' %}
+  {% if submission %}
+    <p>Submitted at {{ submission.submitted_at }}</p>
+  {% else %}
+    <a class="btn" href="/assignments/{{ assignment.id }}/submit/">Submit Assignment</a>
+  {% endif %}
+{% endif %}
+{% endblock %}
+
+
+

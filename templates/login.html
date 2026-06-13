@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Login - School Manager{% endblock %}
+{% block content %}
+<h2>Login</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <label>Username <input name="username" required></label>
+  <label>Password <input type="password" name="password" required></label>
+  <button class="btn" type="submit">Login</button>
+</form>
+{% endblock %}
+
+
+

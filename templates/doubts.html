@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Doubts - School Manager{% endblock %}
+{% block content %}
+<h2>Doubt Threads</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  <label>Subject <input name="subject" required></label>
+  <button class="btn" type="submit">Start Thread</button>
+  <p class="note">Ask a question or topic. You can chat inside the thread.</p>
+</form>
+
+<div class="grid">
+  {% for t in threads %}
+  <div class="card">
+    <h3><a href="/doubts/{{ t.id }}/">{{ t.subject }}</a></h3>
+    <p><small>By {{ t.student.username }} at {{ t.created_at }}</small></p>
+  </div>
+  {% empty %}<p>No threads yet.</p>{% endfor %}
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Submit - School Manager{% endblock %}
+{% block content %}
+<h2>Submit: {{ assignment.title }}</h2>
+<form method="post" enctype="multipart/form-data" class="card">
+  {% csrf_token %}
+  <label>File (pdf/doc) <input type="file" name="submitted_file" accept=".pdf,.doc,.docx"></label>
+  <label>Image (jpg/png) <input type="file" name="submitted_image" accept="image/*"></label>
+  <button class="btn" type="submit">Submit</button>
+</form>
+{% endblock %}
+
+
+

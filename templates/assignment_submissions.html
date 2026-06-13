@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Submissions - School Manager{% endblock %}
+{% block content %}
+<h2>Submissions for {{ assignment.title }}</h2>
+<div class="table">
+  <div class="row head"><div>Student</div><div>Submitted At</div><div>Status</div></div>
+  {% for s in submissions %}
+  <div class="row"><div>{{ s.student.username }}</div><div>{{ s.submitted_at }}</div><div>{% if s.is_approved %}Approved{% else %}Pending{% endif %}</div></div>
+  {% empty %}
+  <p>No submissions yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+
+
